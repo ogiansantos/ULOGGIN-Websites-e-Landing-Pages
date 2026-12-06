@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Adicionar trabalho - ULOGGIN</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>ULOGGIN | Painel</strong>
+    <nav>
+      <a href="painel.html">Voltar</a>
+      <a href="login.html">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Adicionar trabalho</h1>
+
+    <form class="caixa" method="post" enctype="multipart/form-data">
+      <label for="titulo" style="margin-top:0">Título</label>
+      <input id="titulo" name="titulo" type="text" maxlength="100" required>
+
+      <label for="descricao">Descrição curta</label>
+      <textarea id="descricao" name="descricao" maxlength="255" required></textarea>
+      <p class="dica">Aparece no card. Máximo de 255 caracteres. <span id="contador">0/255</span></p>
+
+      <label for="link">Link do site (opcional)</label>
+      <input id="link" name="link" type="url" placeholder="https://">
+      <p class="dica">Sem link, o card aparece sem o botão "Ver site".</p>
+
+      <label for="imagem">Imagem</label>
+      <input id="imagem" name="imagem" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <p class="dica">JPG, PNG ou WEBP, até 3 MB. Proporção 4:3 fica melhor no card.</p>
+      <img id="previa" class="preview" alt="Prévia da imagem" hidden>
+
+      <label for="ordem">Posição na lista</label>
+      <input id="ordem" name="ordem" type="number" value="0">
+      <p class="dica">Número menor aparece primeiro.</p>
+
+      <div class="form-acoes">
+        <button class="btn">Salvar trabalho</button>
+        <a class="btn sec" href="painel.html">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

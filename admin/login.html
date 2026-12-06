@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrar - ULOGGIN</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="login">
+    <h1>ULOGGIN</h1>
+    <form class="caixa" method="post">
+      <!-- Mensagem de erro (ativar depois, com o PHP):
+      <div class="erro" role="alert">E-mail ou senha incorretos.</div> -->
+
+      <label for="email" style="margin-top:0">E-mail</label>
+      <input id="email" name="email" type="email" required autofocus autocomplete="username">
+
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" required autocomplete="current-password">
+
+      <div class="form-acoes">
+        <button class="btn">Entrar</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
