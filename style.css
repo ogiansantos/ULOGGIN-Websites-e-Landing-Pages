@@ -1,0 +1,535 @@
+:root {
+  --roxo: #6112f0;
+  --texto: #1c1c24;
+  --fundo: #ffffff;
+  --cinza: #f3f1f8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* CABEÇALHO */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(61, 2, 255, 0.186);
+}
+
+.logo img {
+  height: 80px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  position: relative;
+  color: var(--texto);
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.nav a:hover {
+  color: var(--roxo);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: var(--roxo);
+  border-radius: 3px;
+  transition: width .3s;
+}
+
+.nav a.ativo::after {
+  width: 100%;
+}
+
+.nav a.ativo {
+  color: var(--roxo);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 28px;
+  color: var(--roxo);
+  cursor: pointer;
+}
+
+/* BANNER: largura total */
+.banner {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  background: var(--cinza);
+}
+
+.banner img,
+.banner video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.banner video {
+  display: none;
+}
+
+.btn-orcamento {
+  position: absolute;
+  left: 50%;
+  bottom: 28%;
+  transform: translateX(-50%);
+  padding: 16px 50px;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: var(--roxo);
+  background: rgba(255, 255, 255, .85);
+  border: 4px solid var(--roxo);
+  border-radius: 50px;
+  transition: .2s;
+}
+
+.btn-orcamento:hover {
+  background: var(--roxo);
+  color: #fff;
+  transform: translateX(-50%) scale(1.2);
+}
+
+.btn-orcamento:active {
+  transform: translateX(-50%) scale(0.6);
+}
+
+/* SETA DO BANNER */
+.seta-baixo {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--roxo);
+  animation: pular 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pular {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+/* SEÇÕES */
+.secao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.secao h2 {
+  font-size: 34px;
+  color: var(--roxo);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.secao h3 {
+  margin-bottom: 16px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #f3f1f8;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(76, 5, 208, 0.679);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 16px 16px 0;
+}
+
+.card p {
+  padding: 0 16px;
+  font-size: 15px;
+  flex: 1;
+}
+
+.sem-trabalhos {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--cinza);
+  border-radius: 12px;
+  padding: 40px 24px;
+}
+
+.sem-trabalhos p {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* BOTÃO */
+.btn {
+  display: inline-block;
+  margin: 16px;
+  padding: 10px 24px;
+  text-align: center;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: .2s;
+}
+
+.btn:active {
+  transform: scale(0.8);
+}
+
+/* Efeitos de hover só onde existe mouse */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(97, 18, 240, .22);
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+    background: black;
+    color: white;
+  }
+
+  .faq-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(97, 18, 240, .22);
+  }
+
+    .voltar:hover {
+    color: black;
+    transform: translateX(-4px);
+  }
+}
+
+/* CONTATO */
+.contato {
+  text-align: center;
+}
+
+.contato p {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+/* FAQ */
+.faq {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--cinza);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .2s;
+}
+
+.faq-item[open] {
+  border-color: var(--roxo);
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 26px;
+  line-height: 1;
+  color: var(--roxo);
+  transition: transform .2s;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item p {
+  padding: 0 20px 18px;
+}
+
+/* SOBRE */
+.empresa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 70px;
+}
+
+.empresa h3 {
+  color: var(--roxo);
+  font-size: 22px;
+}
+
+.empresa p {
+  font-size: 18px;
+}
+
+.ceo {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ceo img {
+  width: 100%;
+  border-radius: 22px;
+  border: 4px solid var(--roxo);
+}
+
+.ceo figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--roxo);
+}
+
+.ceo-texto h3 {
+  font-size: 26px;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  background: var(--cinza);
+  font-size: 14px;
+}
+/* PÁGINAS LEGAIS */
+.legal {
+  max-width: 800px;
+  margin: 70px auto 0;
+  padding: 60px 24px;
+}
+
+.legal h1 {
+  font-size: 34px;
+  color: var(--roxo);
+  margin-bottom: 8px;
+}
+
+.legal .atualizacao {
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.legal h2 {
+  font-size: 22px;
+  color: var(--roxo);
+  margin: 32px 0 12px;
+}
+
+.legal p,
+.legal li {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.legal ul {
+  padding-left: 24px;
+  margin-bottom: 12px;
+}
+
+.legal a {
+  color: var(--roxo);
+  text-decoration: underline;
+}
+
+.voltar {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--roxo);
+  transition: color .3s ease, transform .2s ease;
+}
+
+.voltar:active {
+  color: black;
+  transform: scale(0.9);
+}
+
+/* LINKS DO RODAPÉ */
+.footer a {
+  color: var(--roxo);
+  text-decoration: underline;
+  margin: 0 8px;
+}
+
+/* RESPONSIVO: 768px para baixo */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: #fff;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .08);
+  }
+
+  .nav.aberto {
+    display: flex;
+  }
+
+  .banner{
+    margin-top: 28px;
+  }
+
+  .btn-orcamento {
+    padding: 10px 24px;
+    font-size: 14px;
+    border-width: 3px;
+    bottom: 6%;
+  }
+
+  .secao {
+    padding: 50px 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .card h3 {
+    padding: 10px 10px 0;
+    font-size: 15px;
+  }
+
+  .card p {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .card .btn {
+    margin: 10px;
+    padding: 8px;
+    font-size: 14px;
+    width: 140px;
+    align-self: center;
+  }
+
+  .empresa {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .ceo {
+    grid-template-columns: 1fr;
+  }
+
+  .ceo figure {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .nav a {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .seta-baixo{
+    display: none;
+  }
+}
